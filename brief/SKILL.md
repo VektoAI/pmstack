@@ -41,6 +41,21 @@ Every communication has an audience, and every audience has a question they're t
 
 ---
 
+## How to Use
+
+```
+/brief                    → Interactive: asks you to choose audience
+/brief --audience exec    → Jump straight to EXEC mode
+/brief --audience board   → Jump straight to BOARD mode
+/brief --audience team    → Jump straight to TEAM mode
+/brief --status           → Jump straight to STATUS mode
+/brief --email            → Jump straight to EMAIL mode
+```
+
+If a flag is provided, skip the audience selection question and go directly to that mode. If no flag, ask.
+
+---
+
 ## EXEC Mode
 
 The executive brief. One page or less. Every word earns its place.

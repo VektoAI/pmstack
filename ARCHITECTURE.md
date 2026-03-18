@@ -48,12 +48,12 @@ Skills are designed to chain but not depend on each other:
 
 ```
 ┌─────────┐    ┌──────────────┐    ┌──────────┐    ┌─────────────┐    ┌────────┐
-│ /compete │───→│     /prd     │───→│ /stories │───→│ /prioritize │───→│/sprint │
-└─────────┘    └──────┬───────┘    └──────────┘    └─────────────┘    └────────┘
-                      │
-                      ├───→ /prd-review (feedback loop)
-                      │
-                      ├───→ /metrics (success criteria)
+│ /compete │───→│     /prd     │───→│ /stories │───→│ /prioritize │───→│/sprint │───→│ /retro │
+└─────────┘    └──────┬───────┘    └──────────┘    └─────────────┘    └────────┘    └───┬────┘
+                      │                                                                 │
+                      ├───→ /prd-review (feedback loop)                                 │
+                      │                                                     (feeds back into)
+                      ├───→ /metrics (success criteria)                     next /sprint
                       │
                       └───→ /launch (GTM plan)
                             │
@@ -69,7 +69,7 @@ pmstack is built on the observation that different PM tasks require fundamentall
 | Mode | Skills | Thinking style |
 |------|--------|---------------|
 | Generative | /prd, /stories, /launch | Create structured outputs from ambiguous inputs |
-| Analytical | /prd-review, /prioritize, /metrics | Evaluate, score, and challenge existing work |
+| Analytical | /prd-review, /prioritize, /metrics, /retro | Evaluate, score, and challenge existing work |
 | Communication | /brief, /compete | Transform complexity into audience-appropriate narratives |
 | Planning | /sprint, /launch | Sequence work against constraints |
 

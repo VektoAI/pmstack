@@ -212,6 +212,57 @@ RECOMMENDATIONS:
 Ready for: /sprint (to plan the top-ranked items into a sprint)
 ```
 
+## REFINE Mode
+
+If `--refine` is specified, take an existing prioritized list as input and re-score with updated data.
+
+**Ask the user (via AskUserQuestion):**
+
+> You're refining an existing prioritization. What changed since the last scoring?
+>
+> RECOMMENDATION: Choose A if you have new usage data. Choose C if the strategic context shifted.
+>
+> A) New data — usage numbers, research results, or analytics that change Reach/Impact estimates
+> B) Effort re-estimates — engineering revised complexity or discovered unknowns
+> C) Strategic shift — company priorities changed, affecting how items should be weighted
+> D) Post-sprint learnings — completed work revealed new information about remaining items
+
+**Refine process:**
+
+1. **Import existing scores.** Show the current stack rank with all scores visible.
+2. **Identify changed dimensions.** For each item, ask: "Which scores changed?" Only re-score dimensions with new information — don't re-score everything.
+3. **Show score deltas.** For each re-scored item:
+
+```
+ITEM: [Feature name]
+──────────────────────
+[Dimension]:  [Old score] → [New score] — Reason: [What changed]
+Old RICE:     [Old score] (Rank #[N])
+New RICE:     [New score] (Rank #[N])
+Movement:     [↑N / ↓N / unchanged]
+```
+
+4. **Show rank movement summary:**
+
+```
+RANK MOVEMENT SUMMARY
+═════════════════════
+| Item | Old Rank | New Rank | Movement | Changed Dimension |
+|------|----------|----------|----------|------------------|
+| [Item] | #[N] | #[N] | ↑[N] / ↓[N] | [What changed] |
+
+Significant moves (±3 or more ranks):
+- [Item] moved from #[N] → #[N] because [reason — this is the insight]
+
+Items unchanged:
+- [N] items retained their relative position
+```
+
+5. **Re-run bias checks and sensitivity analysis** on the updated scores.
+6. **Highlight decisions that should change:** "Based on the new ranking, [Item X] should now be prioritized ahead of [Item Y] in the next sprint."
+
+---
+
 ## Formatting Rules
 
 - Always show the raw scores, not just the rank — transparency matters

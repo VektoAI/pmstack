@@ -4,6 +4,15 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0] - 2026-03-18
+
+### Added
+- `/retro` — Retrospective Facilitator mode with 4 formats (Start/Stop/Continue, 4Ls, Mad/Sad/Glad, Sailboat), theme analysis, recurring theme detection, and action items with owners
+- `--refine` mode for `/prioritize` — re-score existing prioritized lists with updated data, showing rank movement and score deltas
+- `--audience` flag documentation for `/brief` — explicit flag syntax for jumping to EXEC, BOARD, TEAM, STATUS, or EMAIL mode
+- `shared/glossary.md` — PM framework glossary defining RICE, ICE, MoSCoW, Kano, INVEST, JTBD, Pyramid Principle, RACI, North Star, and more
+- Skill chaining guidance in shared preamble — how to pass data between skills in Claude Code and Claude.ai
+
 ## [1.0.0] - 2026-03-18
 
 ### Added

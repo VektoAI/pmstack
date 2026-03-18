@@ -2,7 +2,7 @@
 
 **pmstack turns Claude from one generic assistant into a team of PM specialists you can summon on demand.**
 
-Nine opinionated workflow skills for product managers. PRD writing, story generation, prioritization, sprint planning, stakeholder comms, competitive analysis, launch planning, and metrics definition — all as slash commands (Claude Code) or project prompts (Claude.ai).
+Ten opinionated workflow skills for product managers. PRD writing, story generation, prioritization, sprint planning, stakeholder comms, competitive analysis, launch planning, and metrics definition — all as slash commands (Claude Code) or project prompts (Claude.ai).
 
 ### Without pmstack
 
@@ -26,6 +26,7 @@ Nine opinionated workflow skills for product managers. PRD writing, story genera
 | `/compete` | Competitive Intel | Deep competitive analysis. Positioning maps, battlecards, win/loss patterns, differentiation strategy. Not a feature comparison table — a strategic assessment. |
 | `/launch` | Launch Commander | End-to-end launch planning. GTM strategy, channel plan, enablement materials, rollback criteria, success metrics, and the week-by-week execution timeline. |
 | `/metrics` | Metrics Architect | Define success metrics that actually measure outcomes. Input/output metrics, leading/lagging indicators, guardrail metrics, and the measurement plan to instrument them. |
+| `/retro` | Retrospective Facilitator | Run sprint retrospectives that produce real change. Multiple formats (Start/Stop/Continue, 4Ls, Mad/Sad/Glad, Sailboat), theme analysis, and specific action items with owners. |
 
 ## Demo: one feature, full PM lifecycle
 
@@ -111,7 +112,7 @@ git clone https://github.com/vektoai/pmstack.git ~/.claude/skills/pmstack
 
 # Add to your CLAUDE.md
 echo "## pmstack
-Use pmstack skills for PM workflows: /prd, /prd-review, /stories, /prioritize, /sprint, /brief, /compete, /launch, /metrics" >> ~/.claude/CLAUDE.md
+Use pmstack skills for PM workflows: /prd, /prd-review, /stories, /prioritize, /sprint, /retro, /brief, /compete, /launch, /metrics" >> ~/.claude/CLAUDE.md
 ```
 
 ### Claude.ai (for non-technical PMs)
@@ -139,7 +140,7 @@ Every skill forces you through the uncomfortable questions first:
 Like gstack, pmstack is built on the idea that different tasks require different thinking modes:
 
 - **Generative mode** (`/prd`, `/stories`, `/launch`): Create structured outputs from ambiguous inputs
-- **Analytical mode** (`/prd-review`, `/prioritize`, `/metrics`): Evaluate, score, and challenge existing work
+- **Analytical mode** (`/prd-review`, `/prioritize`, `/metrics`, `/retro`): Evaluate, score, and challenge existing work
 - **Communication mode** (`/brief`, `/compete`): Transform complex context into audience-appropriate narratives
 - **Planning mode** (`/sprint`, `/launch`): Sequence work against constraints (capacity, dependencies, time)
 

@@ -46,11 +46,35 @@ If the user doesn't specify, default to FULL. Ask only if the context is ambiguo
 ## Cross-Skill References
 
 pmstack skills are designed to chain:
-- `/prd` → `/prd-review` → `/stories` → `/prioritize` → `/sprint` is the full feature lifecycle
+- `/prd` → `/prd-review` → `/stories` → `/prioritize` → `/sprint` → `/retro` is the full feature lifecycle
 - `/prd` → `/metrics` → `/launch` is the strategy-to-execution path
 - `/compete` → `/prd` → `/brief --audience exec` is the market-informed product pitch
 
 When a skill's output feeds into another skill, note it: "This PRD is ready for `/stories` to generate the backlog" or "Run `/prd-review` before moving to implementation."
+
+## Skill Chaining — How to Pass Data Between Skills
+
+pmstack skills are designed to chain. Here's how output from one skill feeds into the next:
+
+**In Claude Code (same conversation):**
+Skills automatically have access to the full conversation context. When you run `/stories` after `/prd`, the story architect can read the PRD you just generated. No copy-pasting needed — just invoke the next skill.
+
+**In Claude Code (new conversation):**
+If starting a fresh conversation, share the previous skill's output:
+- Copy the **completion summary** from the previous skill (the table at the bottom)
+- Or point to the file if you saved it: `/stories docs/prd-ai-search.md`
+
+**In Claude.ai (each skill is a separate project):**
+Copy the relevant output sections from one project's conversation into the next:
+- For `/prd` → `/stories`: Copy the full PRD (problem statement through requirements)
+- For `/stories` → `/prioritize`: Copy the story list with complexity and priority
+- For `/prioritize` → `/sprint`: Copy the stack-ranked output
+- For any skill → `/brief`: Copy the completion summary + key findings
+
+**What to share vs. what to skip:**
+- **Always share:** Completion summary, success metrics, user definition, anti-goals
+- **Usually share:** Detailed requirements, risk register, stack rank
+- **Skip:** Process notes, intermediate questions, formatting metadata
 
 ## Anti-Patterns — DON'T Do This
 
